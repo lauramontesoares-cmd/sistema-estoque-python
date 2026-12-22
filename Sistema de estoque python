@@ -1,0 +1,71 @@
+estoque = {"P13": 0, "P20": 0, "P45": 0}
+
+def consultar():
+    print("\n--- ESTOQUE ATUAL ---")
+    for botijao, qtd in estoque.items():
+        print(f"{botijao}: {qtd} unidade(s)")
+
+def ler_tipo():
+    tipo = input("Tipo do botijão (P13, P20 ou P45): ").strip().upper()
+    if tipo not in estoque:
+        print("Tipo inválido.")
+        return None
+    return tipo
+
+def ler_quantidade():
+    try:
+        q = int(input("Quantidade: "))
+        if q <= 0:
+            print("A quantidade deve ser maior que zero.")
+            return None
+        return q
+    except ValueError:
+        print("Digite um número inteiro.")
+        return None
+
+def inserir():
+    tipo = ler_tipo()
+    if tipo is None:
+        return
+    q = ler_quantidade()
+    if q is None:
+        return
+    estoque[tipo] += q
+    print(f"{q} {tipo} inserido(s). Estoque atual: {estoque[tipo]}")
+
+def retirar():
+    tipo = ler_tipo()
+    if tipo is None:
+        return
+    q = ler_quantidade()
+    if q is None:
+        return
+    if q > estoque[tipo]:
+        print(f"Estoque insuficiente. Disponível: {estoque[tipo]}")
+        return
+    estoque[tipo] -= q
+    print(f"{q} {tipo} retirado(s). Estoque atual: {estoque[tipo]}")
+
+def main():
+    while True:
+        print("\n=== ESTOQUE DE GÁS ===")
+        print("1 - Consultar")
+        print("2 - Inserir")
+        print("3 - Retirar")
+        print("0 - Sair")
+        opcao = input("Escolha uma opção: ").strip()
+
+        if opcao == "1":
+            consultar()
+        elif opcao == "2":
+            inserir()
+        elif opcao == "3":
+            retirar()
+        elif opcao == "0":
+            print("Encerrando o sistema.")
+            break
+        else:
+            print("Opção inválida.")
+
+if __name__ == "__main__":
+    main()
